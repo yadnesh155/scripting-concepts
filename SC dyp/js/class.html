@@ -1,0 +1,35 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Student Information</title>
+</head>
+<body>
+
+<script>
+    class StudentInfo {
+        constructor(id, name, rollNo) {
+            this.id = id;
+            this.name = name;
+            this.rollNo = rollNo;
+        }
+
+        displayInfo() {
+            document.write("<h2>Student Information</h2>");
+            document.write("ID : " + this.id + "<br>");
+            document.write("Name : " + this.name + "<br>");
+            document.write("Roll No : " + this.rollNo + "<br>");
+        }
+    }
+
+    let id = prompt("Enter student ID:");
+    let name = prompt("Enter student name:");
+    let roll = Number(prompt("Enter roll number:"));
+
+    let stu = new StudentInfo(id, name, roll);
+    stu.displayInfo();
+</script>
+
+</body>
+</html>

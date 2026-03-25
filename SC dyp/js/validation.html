@@ -1,0 +1,80 @@
+<!DOCTYPE html>
+<html>
+<head>
+<title>Form Validation</title>
+
+<script>
+function validate() {
+
+    var age = document.getElementById("age").value;
+    var email = document.getElementById("email").value;
+    var password = document.getElementById("password").value;
+    var mobile = document.getElementById("mobile").value;
+
+    //
+  
+    if (age == "") {
+        alert("Age must not be empty");
+        return false;
+    }
+
+    if (isNaN(age)) {
+        alert("Only numbers allowed in Age");
+        return false;
+    }
+
+    // 
+    if (email == "") {
+        alert("Email must not be empty");
+        return false;
+    }
+
+    if (email.indexOf("@") == -1) {
+        alert("Email must be in valid format");
+        return false;
+    }
+
+    // 
+    if (password.length < 8) {
+        alert("Password minimum 8 characters");
+        return false;
+    }
+
+    //
+    if (mobile == "") {
+        alert("Mobile number must not be empty");
+        return false;
+    }
+
+    if (isNaN(mobile)) {
+        alert("Mobile must contain only digits");
+        return false;
+    }
+
+    alert("Form Submitted Successfully");
+    return true;
+}
+</script>
+
+</head>
+
+<body>
+
+<h3>Validation Form</h3>
+
+Age:
+<input type="text" id="age"><br><br>
+
+Email:
+<input type="text" id="email"><br><br>
+
+Password:
+<input type="password" id="password"><br><br>
+
+Mobile No:
+<input type="text" id="mobile"><br><br>
+
+<button onclick="validate()">Submit</button>
+
+</body>
+</html>

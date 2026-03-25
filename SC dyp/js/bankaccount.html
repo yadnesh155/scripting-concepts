@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Bank Account Details</title>
+</head>
+<body>
+
+<script>
+    class BankAccount {
+        constructor(name, balance) {
+            this.name = name;
+            this.balance = balance;
+        }
+
+        deposit() {
+            let amount = parseFloat(prompt("Enter amount to deposit:"));
+
+            if (amount > 0) {
+                this.balance += amount;
+                alert(amount + " deposited successfully");
+            } else {
+                alert("Enter a valid amount");
+            }
+        }
+
+        withdraw() {
+            let amount = parseFloat(prompt("Current Balance: " + this.balance + 
+                                            "\nEnter amount to withdraw:"));
+
+            if (amount > 0 && amount <= this.balance) {
+                this.balance -= amount;
+                alert(amount + " withdrawn successfully\nRemaining Balance: " + this.balance);
+            } else {
+                alert("Insufficient balance or invalid amount");
+            }
+        }
+
+        display() {
+            document.write("<h3>Account Details</h3>");
+            document.write("Account Holder: " + this.name + "<br>");
+            document.write("Balance: " + this.balance + "<br><br>");
+        }
+    }
+
+    let name = prompt("Enter account holder name:");
+    let balance = parseFloat(prompt("Enter initial balance:"));
+
+    let acc1 = new BankAccount(name, balance);
+
+    acc1.display();
+    acc1.deposit();
+    acc1.display();
+    acc1.withdraw();
+    acc1.display();
+</script>
+
+</body>
+</html>

@@ -1,0 +1,41 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Age Validation Exception</title>
+
+    <script>
+        function checkAge() {
+            let age = document.getElementById("age").value;
+            let output = document.getElementById("output");
+
+            try {
+                age = parseInt(age);
+
+                if (isNaN(age)) {
+                    throw "Please enter a valid number!";
+                }
+
+                if (age < 18) {
+                    throw "Age must be 18 or above!";
+                }
+
+                output.innerHTML = "Access Granted. Your age is valid.";
+
+            } catch (error) {
+                output.innerHTML = "Error: " + error;
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <h2>Age Validation Program</h2>
+
+    Enter Age: <input type="text" id="age"><br><br>
+
+    <button onclick="checkAge()">Submit</button>
+
+    <h3 id="output"></h3>
+
+</body>
+</html>1 

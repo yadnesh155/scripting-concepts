@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Area of Rectangle</title>
+</head>
+<body>
+
+<script>
+    class Rectangle {
+        constructor(length, width) {
+            this.length = length;
+            this.width = width;
+        }
+
+        display() {
+            document.write("Length: " + this.length + "<br>");
+            document.write("Width: " + this.width + "<br>");
+        }
+
+        area() {
+            let result = this.length * this.width;
+            this.display();
+            document.write("<b>Area of Rectangle: </b>" + result);
+        }
+    }
+
+    let length = parseFloat(prompt("Enter the length of rectangle:"));
+    let width = parseFloat(prompt("Enter the width of rectangle:"));
+
+    let r1 = new Rectangle(length, width);
+    r1.area();
+</script>
+
+</body>
+</html>

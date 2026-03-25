@@ -1,0 +1,50 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Exception Handling Demo</title>
+
+    <script>
+        function divideNumbers() {
+            let num1 = document.getElementById("num1").value;
+            let num2 = document.getElementById("num2").value;
+            let resultBox = document.getElementById("result");
+
+            try {
+                num1 = parseFloat(num1);
+                num2 = parseFloat(num2);
+
+                if (isNaN(num1) || isNaN(num2)) {
+                    throw "Please enter valid numbers!";
+                }
+
+                if (num2 === 0) {
+                    throw "Denominator cannot be zero!";
+                }
+
+                let result = num1 / num2;
+                resultBox.innerHTML = "Result: " + result;
+
+            } catch (error) {
+                resultBox.innerHTML = "Error: " + error;
+
+            } finally {
+                document.getElementById("message").innerHTML =
+                    "Operation attempted (finally block executed).";
+            }
+        }
+    </script>
+</head>
+
+<body>
+    <h2>Division Program – Exception Handling</h2>
+
+    Enter Number 1: <input type="text" id="num1"><br><br>
+    Enter Number 2: <input type="text" id="num2"><br><br>
+
+    <button onclick="divideNumbers()">Divide</button>
+
+    <h3 id="result"></h3>
+    <p id="message"></p>
+
+</body>
+</html>
